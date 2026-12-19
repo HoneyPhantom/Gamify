@@ -1141,6 +1141,14 @@ const GAME_HELP_CONTENT = {
       <li>Type letters using your keyboard or on-screen keys.</li>
       <li>Speed and accuracy award maximum leaderboard points!</li>
     </ul>
+  `,
+  glowmaze: `
+    <p style="margin-top:0"><strong>Goal:</strong> Slide the glowing blue orb to the pulsing green portal.</p>
+    <ul style="padding-left:1.2rem; margin:0.5rem 0;">
+      <li>Swipe, drag, or use Arrow keys / WASD (plus Q, E, Z, C on hex/tri mazes).</li>
+      <li>The orb glides automatically until a junction or dead end.</li>
+      <li>Collect gold orbs to unlock the exit and use paired portals to warp!</li>
+    </ul>
   `
 };
 

@@ -172,6 +172,34 @@ export const STATIC_GAME_RULES = {
       <h3>Scoring, Speed Bonuses & Streaks</h3>
       <p>Puzzles solved with high speed and zero hint penalties earn maximum leaderboard standing. Daily crossword completions count directly toward your Daily Sweep (+50 Bonus Coins) and streak milestones!</p>
     `
+  },
+
+  glowmaze: {
+    gameId: 'glowmaze',
+    slug: 'glowmaze',
+    title: 'How to Play Glowmaze',
+    wordCount: 310,
+    html: `
+      <h3>Game Objective</h3>
+      <p>Guide the glowing blue orb from its starting point to the pulsing green portal. Every day brings a new maze, and the shape changes too: square, circular rings, hexagons or triangles. There is no rush in Classic mode, and other modes add a gentle challenge such as a countdown, a swipe limit, orbs to collect, paired teleport portals, or a darkness that hides most of the maze.</p>
+
+      <h3>Color Code & Feedback</h3>
+      <ul>
+        <li><strong>🔵 Blue Orb:</strong> The blue orb is you, leaving a soft fading trail as it glides.</li>
+        <li><strong>🟢 Green Portal:</strong> The exit goal; a grey locked portal means you must collect every gold orb first.</li>
+        <li><strong>🟡 Gold Orbs &amp; Portals:</strong> Collect all gold orbs to unlock the exit; matching colored portals teleport you to their partner.</li>
+      </ul>
+
+      <h3>Controls</h3>
+      <p>On touch screens, swipe in the direction you want to go. With a mouse, click and drag. On a keyboard, use the arrow keys or W, A, S and D. On hexagon and triangle mazes, Q, E, Z and C move diagonally. The orb glides on its own until it reaches a junction or a dead end, so each input is a real decision.</p>
+
+      <h3>Analytical Strategy</h3>
+      <p>Every maze is a perfect maze, which means exactly one route links any two points. Dead ends are your friend: if a corridor ends, nothing beyond it can be useful, so you can rule that whole branch out. Pay attention to junctions, because those are the only places you must choose.</p>
+      <p>In Moves mode, plan your swipes ahead and look for long straight corridors. In Timed mode, explore quickly without retracing dead branches. In Blackout mode, build a mental map by following one wall of light at a time.</p>
+
+      <h3>Escalating Hint Assistance & Coin Economy</h3>
+      <p>Use the single hint button in the game header when you are stuck. Each hint costs coins, starting at 10 and increasing with every use, lighting up the next few steps of the solution. Finishing a puzzle earns coins, with harder daily tiers paying more.</p>
+    `
   }
 };
 
@@ -184,5 +212,6 @@ export function getStaticGameRules(gameIdOrSlug) {
   if (clean === 'number-trail') return STATIC_GAME_RULES['number-trail'];
   if (clean === 'memory-match') return STATIC_GAME_RULES['memory-match'];
   if (clean === 'crossword') return STATIC_GAME_RULES.crossword;
+  if (clean === 'glowmaze') return STATIC_GAME_RULES.glowmaze;
   return STATIC_GAME_RULES.wordle;
 }

@@ -117,6 +117,23 @@ const GAMES_CATALOG = [
     unlimitedPlayground: { unlockCost: 250 },
     infiniteMode: { unlockCost: 250 },
   },
+  {
+    id: 'glowmaze',
+    slug: 'glowmaze',
+    title: 'Glowmaze',
+    description: 'Slide a glowing orb through calming mazes. Square, circular, hex and triangular layouts with a new daily twist.',
+    badge: 'Free to Play',
+    icon: '🔵',
+    thumbnail: '/images/glowmaze.png',
+    isFree: true,
+    gameUnlockCost: 0,
+    difficulties: [
+      { tier: 'easy', unlockCost: 0, rewardCoins: 15 },
+      { tier: 'medium', unlockCost: 150, rewardCoins: 35 },
+      { tier: 'hard', unlockCost: 300, rewardCoins: 75 },
+    ],
+    unlimitedPlayground: { unlockCost: 250 },
+  },
 ];
 
 /**

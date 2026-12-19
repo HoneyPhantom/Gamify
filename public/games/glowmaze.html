@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glowmaze — Relaxing Daily Maze Puzzle | Gamify</title>
+  <meta name="description" content="Play the daily Glowmaze on Gamify. Slide a glowing orb through square, circular, hex and triangular mazes. Free, calm and easy to learn." />
+  <link rel="canonical" href="https://gamify.com/games/glowmaze" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/index.html" />
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent: #2563eb;
+      --correct-bg: #10b981;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.site-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .brand-logo span.logo-badge {
+      background: linear-gradient(135deg, #ef4444, #f59e0b, #10b981, #2563eb, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-nav-home {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-nav-home:hover { background: #e2e8f0; }
+
+    .game-page-layout {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 2rem 1rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .side-ad-rail {
+      width: 160px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 80px;
+    }
+    .ad-banner-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      text-align: center;
+      display: block;
+    }
+    .ad-slot-box {
+      width: 160px;
+      min-height: 600px;
+      border: 1px dashed #cbd5e1;
+      background: rgba(241, 245, 249, 0.5);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .game-main-content {
+      flex: 1;
+      max-width: 900px;
+      min-width: 0;
+    }
+    .mobile-ad-banner {
+      display: none;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .mobile-ad-box {
+      width: 100%;
+      min-height: 90px;
+      border: 1px dashed #cbd5e1;
+      background: rgba(241, 245, 249, 0.5);
+      border-radius: 12px;
+    }
+    @media (max-width: 959px) {
+      .side-ad-rail { display: none; }
+      .mobile-ad-banner { display: block; }
+    }
+    .game-play-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .game-play-card h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .game-play-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .btn-play-game {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+      padding: 0.9rem 1.5rem;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.38);
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .btn-play-game:hover {
+      transform: translateY(-2px);
+    }
+    details.game-rules-dropdown {
+      margin-top: 2rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      text-align: left;
+    }
+    details.game-rules-dropdown summary {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+    }
+    .rules-body-content {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #334155;
+    }
+    .rules-body-content h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 1rem 0 0.4rem 0;
+    }
+    footer.site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      margin-top: auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--text-color); text-decoration: none; font-weight: 700; }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+  <style>
+.gm-guide{position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;background:rgba(11,20,38,.98);overflow:auto;touch-action:pan-y}
+.gm-panel{width:100%;max-width:560px;padding:14px;box-sizing:border-box;color:#E2E8F0;font:14px/1.4 Georgia,serif;text-align:center}
+.gm-panel h3{margin:0 0 8px;font-size:20px;color:#E0F2FE}
+.gm-close{margin-top:10px;background:rgba(56,189,248,.12);color:#38BDF8;border:1px solid rgba(56,189,248,.5);border-radius:999px;padding:9px 22px;font:600 15px Georgia,serif;cursor:pointer}
+.gm-demo svg{width:100%;display:block;border-radius:12px;background:#0b1426;border:1px solid rgba(56,189,248,.35)}
+.gm-cap{position:relative;height:1.6em;margin-top:8px;font-style:italic;font-size:15px;color:#BAE6FD}.gm-cap span{position:absolute;inset:0;opacity:0;animation-duration:10s;animation-iteration-count:infinite}
+.gm-c1{animation-name:gm-k1}.gm-c2{animation-name:gm-k2}.gm-c3{animation-name:gm-k3}.gm-c4{animation-name:gm-k4}
+@keyframes gm-k1{0%,28%{opacity:1}31%,100%{opacity:0}}@keyframes gm-k2{0%,29%{opacity:0}31%,38%{opacity:1}41%,100%{opacity:0}}@keyframes gm-k3{0%,39%{opacity:0}41%,68%{opacity:1}71%,100%{opacity:0}}@keyframes gm-k4{0%,69%{opacity:0}71%,96%{opacity:1}99%,100%{opacity:0}}
+.gm-strip{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x pan-y;padding-bottom:8px}
+.gm-cd{box-sizing:border-box;flex:0 0 148px;scroll-snap-align:start;background:#0b1426;border:2px solid var(--c);border-radius:14px;padding:8px 8px 10px;text-align:center;font-size:13px;line-height:1.3;box-shadow:0 0 10px -2px var(--c);color:#E2E8F0}
+.gm-cd b{display:block;color:var(--c);letter-spacing:.14em;font-size:12px;margin-bottom:4px}.gm-cd svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.gm-learn{background:#0F172A;border-radius:16px;padding:14px;margin:14px 0;color:#E2E8F0}.gm-learn h2{margin:0 0 10px;font:700 20px Georgia,serif;color:#E0F2FE;text-align:center}
+@media(min-width:760px){.gm-top{display:flex;gap:14px;align-items:flex-start}.gm-top>.gm-demo{flex:1.1}.gm-strip{flex:1;flex-wrap:wrap;overflow:visible;margin-top:0}.gm-cd{flex:0 0 calc(50% - 6px)}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand-logo">🎮 <span class="logo-badge">Gamify</span></a>
+    <a href="/" class="btn-nav-home">Home</a>
+  </header>
+
+  <div class="game-page-layout">
+    <aside class="side-ad-rail" aria-label="Advertisement">
+      <span class="ad-banner-label">Advertisement</span>
+      <div class="ad-slot-box">Responsive Vertical Banner</div>
+    </aside>
+
+    <main class="game-main-content">
+      <div class="mobile-ad-banner">
+        <span class="ad-banner-label">Advertisement</span>
+        <div class="mobile-ad-box"></div>
+      </div>
+
+      <div class="game-play-card">
+        <h1>🔵 GLOWMAZE</h1>
+        <p>Take a breath. Slide the light to the portal.</p>
+        <a href="/?game=glowmaze" class="btn-play-game">PLAY DAILY PUZZLE ▶</a>
+      </div>
+
+      <section class="gm-learn"><h2>Watch &amp; Learn</h2><div class="gm-top"><div class="gm-demo"><svg viewBox="0 0 280 160"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 110H150V40H250M150 110V145" stroke="#38BDF8" stroke-width="22" opacity=".55"/><path d="M30 110H150V40H250M150 110V145" stroke="#0b1426" stroke-width="15"/></g><circle cx="250" cy="40" r="10" fill="none" stroke="#4ADE80" stroke-width="3"><animate attributeName="r" values="9;13;9" dur="2s" repeatCount="indefinite"/></circle><g><circle r="14" fill="#38BDF8" opacity=".35"/><circle r="6" fill="#E0F2FE"/><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;.414;.414;1;1" keyTimes="0;.1;.3;.4;.7;1" path="M30 110H150V40H250"/></g><circle cx="40" cy="135" r="9" fill="#fff" opacity="0"><animate attributeName="cx" values="40;100;100" keyTimes="0;.1;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.9;0;0" keyTimes="0;.1;.12;1" dur="10s" repeatCount="indefinite"/></circle><circle cx="190" cy="110" r="9" fill="#fff" opacity="0"><animate attributeName="cy" values="110;110;70;70" keyTimes="0;.3;.4;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;.9;.9;0;0" keyTimes="0;.3;.31;.4;.42;1" dur="10s" repeatCount="indefinite"/></circle><text x="250" y="72" text-anchor="middle" fill="#4ADE80" font-size="13" font-family="Georgia" opacity="0">Cleared!<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.7;.74;.95;1" dur="10s" repeatCount="indefinite"/></text></svg><div class="gm-cap"><span class="gm-c1">1 · Swipe once — the orb glides by itself.</span><span class="gm-c2">2 · At a junction, swipe again to choose.</span><span class="gm-c3">3 · It slides around corners until it stops.</span><span class="gm-c4">4 · Reach the green portal to win!</span></div></div><div class="gm-strip"><div class="gm-cd" style="--c:#38BDF8"><b>YOU</b><svg viewBox="0 0 120 70"><circle cx="28" cy="35" r="3" fill="#38BDF8" opacity=".25"/><circle cx="42" cy="35" r="4" fill="#38BDF8" opacity=".4"/><circle cx="58" cy="35" r="5" fill="#38BDF8" opacity=".6"/><circle cx="80" cy="35" r="16" fill="#38BDF8" opacity=".3"/><circle cx="80" cy="35" r="8" fill="#E0F2FE"/></svg><span>The blue orb is you.</span></div><div class="gm-cd" style="--c:#4ADE80"><b>GOAL</b><svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="14" fill="none" stroke="#4ADE80" stroke-width="3"><animate attributeName="r" values="12;17;12" dur="2s" repeatCount="indefinite"/></circle><circle cx="60" cy="35" r="5" fill="#4ADE80" opacity=".7"/></svg><span>Reach the green portal to win.</span></div><div class="gm-cd" style="--c:#FACC15"><b>ORBS</b><svg viewBox="0 0 120 70"><circle cx="22" cy="35" r="5" fill="#FACC15"/><circle cx="42" cy="20" r="5" fill="#FACC15"/><circle cx="42" cy="50" r="5" fill="#FACC15"/><circle cx="90" cy="35" r="15" fill="none" stroke="#475569" stroke-width="3"/><text x="90" y="41" text-anchor="middle" font-size="15">🔒</text></svg><span>Collect every gold orb to unlock it.</span></div><div class="gm-cd" style="--c:#F472B6"><b>PORTALS</b><svg viewBox="0 0 120 70"><circle cx="26" cy="35" r="12" fill="none" stroke="#F472B6" stroke-width="3"/><circle cx="94" cy="35" r="12" fill="none" stroke="#F472B6" stroke-width="3"/><path d="M42 35H78" stroke="#F472B6" stroke-width="3" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" values="0;-18" dur="1s" repeatCount="indefinite"/></path></svg><span>Same-color portals teleport you.</span></div><div class="gm-cd" style="--c:#F87171"><b>LIMITS</b><svg viewBox="0 0 120 70"><text x="60" y="30" text-anchor="middle" fill="#F87171" font-size="17" font-family="Georgia">⏱ 25s</text><text x="60" y="56" text-anchor="middle" fill="#FBBF24" font-size="17" font-family="Georgia">Moves 9</text></svg><span>Timed and Moves levels have limits.</span></div><div class="gm-cd" style="--c:#A78BFA"><b>DARK</b><svg viewBox="0 0 120 70"><defs><radialGradient id="gm-bgl"><stop offset="0" stop-color="#38BDF8" stop-opacity=".9"/><stop offset="1" stop-color="#0b1426"/></radialGradient></defs><circle cx="60" cy="35" r="32" fill="url(#gm-bgl)"/><circle cx="60" cy="35" r="6" fill="#E0F2FE"/></svg><span>Blackout: only a small circle is lit.</span></div><div class="gm-cd" style="--c:#FB923C"><b>MOVE</b><svg viewBox="0 0 120 70"><path d="M25 35H92" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/><path d="M81 25L93 35L81 45" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="35" r="8" fill="#fff" opacity=".85"/></svg><span>Swipe, or use arrow keys / WASD.</span></div><div class="gm-cd" style="--c:#2DD4BF"><b>HINT</b><svg viewBox="0 0 120 70"><path d="M14 52H60V20H106" fill="none" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"><animate attributeName="stroke-dashoffset" values="0;-28" dur="1.4s" repeatCount="indefinite"/></path><text x="14" y="30" font-size="18">💡</text></svg><span>Hints light the next steps (10, 20, 35… 🪙).</span></div></div></div></section>
+
+      <details open class="game-rules-dropdown">
+        <summary>📖 How to Play Glowmaze — Rules, Tips &amp; Strategy</summary>
+        <div class="rules-body-content">
+          <h4>Game Objective</h4>
+          <p>Guide the glowing blue orb from its starting point to the pulsing green portal. Every day brings a new maze, and the shape changes too: square, circular rings, hexagons or triangles. There is no rush in Classic mode, and other modes add a gentle challenge such as a countdown, a swipe limit, orbs to collect, paired teleport portals, or a darkness that hides most of the maze.</p>
+          <h4>Color Code &amp; Feedback</h4>
+          <p>The blue orb is you, and it leaves a soft fading trail. The green portal is the exit. A grey portal means it is still locked: collect every gold orb first. Portals in matching colors, such as pink or amber pairs, teleport you to their partner. A bright green line is a hint showing the next steps toward the exit.</p>
+          <h4>Controls</h4>
+          <p>On touch screens, swipe in the direction you want to go. With a mouse, click and drag. On a keyboard, use the arrow keys or W, A, S and D. On hexagon and triangle mazes, Q, E, Z and C move diagonally. The orb glides on its own until it reaches a junction or a dead end, so each input is a real decision.</p>
+          <h4>Analytical Strategy</h4>
+          <p>Every maze is a perfect maze, which means exactly one route links any two points. Dead ends are your friend: if a corridor ends, nothing beyond it can be useful, so you can rule that whole branch out. Pay attention to junctions, because those are the only places you must choose.</p>
+          <p>In Moves mode, plan your swipes ahead. Look for long straight corridors, since one swipe covers them completely. In Timed mode, explore quickly but do not retrace the same branch twice. In Blackout mode, build a mental map by following one wall of light at a time and remembering which turns you already tried.</p>
+          <h4>Escalating Hint Assistance &amp; Coin Economy</h4>
+          <p>Use the single hint button in the game header when you are stuck. Each hint costs coins, starting at 10 and increasing with every use, and it lights up the next few steps of the solution for a moment. Finishing a puzzle earns coins, with harder daily tiers paying more.</p>
+        </div>
+      </details>
+    </main>
+
+    <aside class="side-ad-rail" aria-label="Advertisement">
+      <span class="ad-banner-label">Advertisement</span>
+      <div class="ad-slot-box">Responsive Vertical Banner</div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/about.html">About Us</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/terms.html">Terms of Service</a>
+    </div>
+    <p>&copy; 2026 Gamify. All rights reserved.</p>
+  </footer>
+</body>
+</html>
