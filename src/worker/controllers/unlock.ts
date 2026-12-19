@@ -4,6 +4,7 @@ import { jsonResponse, errorResponse } from '../utils/response';
 // Costs in coins
 export const GAME_UNLOCK_COSTS: Record<string, number> = {
   'wordle': 0,         // Free to play
+  'memory-pairs': 0,   // Free to play
   'number-grid': 100,  // Locked base game: 100 coins
   'number-trail': 150, // Locked base game: 150 coins
   'sudoku': 150,       // Locked base game: 150 coins
@@ -41,7 +42,7 @@ export async function handleUnlock(request: Request, env: Env, user: Authenticat
   ).bind(user.id, gameId).first<UserGameUnlockRow>();
 
   if (!unlockRecord) {
-    const isFreeGame = gameId === 'wordle';
+    const isFreeGame = gameId === 'wordle' || gameId === 'memory-pairs';
     const id = `${user.id}#${gameId}`;
     await env.DB.prepare(`
       INSERT INTO user_game_unlocks (id, user_id, game_id, game_unlocked, easy_unlocked, medium_unlocked, hard_unlocked, playground_unlocked)

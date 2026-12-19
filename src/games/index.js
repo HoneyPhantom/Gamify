@@ -117,6 +117,23 @@ const GAMES_CATALOG = [
     unlimitedPlayground: { unlockCost: 250 },
     infiniteMode: { unlockCost: 250 },
   },
+  {
+    id: 'memory-pairs',
+    slug: 'memory-pairs',
+    title: 'Memory Pairs',
+    description: 'Flip cards, find every matching pair and train your memory with a fresh daily board.',
+    badge: 'Free to Play',
+    icon: '🃏',
+    thumbnail: '/images/memory-pairs.png',
+    isFree: true,
+    gameUnlockCost: 0,
+    difficulties: [
+      { tier: 'easy', unlockCost: 0, rewardCoins: 15 },
+      { tier: 'medium', unlockCost: 150, rewardCoins: 35 },
+      { tier: 'hard', unlockCost: 300, rewardCoins: 75 },
+    ],
+    unlimitedPlayground: { unlockCost: 250 },
+  },
 ];
 
 /**

@@ -55,6 +55,8 @@ export default {
           mappedPath = '/games/memory_match.html';
         } else if (pathname === '/games/crossword') {
           mappedPath = '/games/crossword.html';
+        } else if (pathname === '/games/memory-pairs' || pathname === '/games/memory_pairs') {
+          mappedPath = '/games/memory-pairs.html';
         } else if (pathname === '/world_wars/global_leaderboard' || pathname === '/world-wars/global-leaderboard') {
           mappedPath = '/world_wars/global_leaderboard.html';
         } else if (pathname === '/world_wars/weekly_tournaments' || pathname === '/world-wars/weekly-tournaments') {

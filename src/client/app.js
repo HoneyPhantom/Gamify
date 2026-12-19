@@ -1141,6 +1141,14 @@ const GAME_HELP_CONTENT = {
       <li>Type letters using your keyboard or on-screen keys.</li>
       <li>Speed and accuracy award maximum leaderboard points!</li>
     </ul>
+  `,
+  'memory-pairs': `
+    <p style="margin-top:0"><strong>Goal:</strong> Flip cards and find every matching pair in as few moves and seconds as possible.</p>
+    <ul style="padding-left:1.2rem; margin:0.5rem 0;">
+      <li>Tap, click, or use Tab + Enter/Space to flip cards.</li>
+      <li>Consecutive matches build your combo streak!</li>
+      <li>Use the header hint button to briefly glow a matching pair.</li>
+    </ul>
   `
 };
 
