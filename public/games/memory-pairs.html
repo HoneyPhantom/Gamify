@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Pairs — Daily Card Matching Puzzle | Gamify</title>
+  <meta name="description" content="Play the daily Memory Pairs on Gamify. Flip cards, find every matching pair and train your memory. Free, colorful and easy to learn." />
+  <link rel="canonical" href="https://gamify.com/games/memory-pairs" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/index.html" />
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent: #2563eb;
+      --correct-bg: #10b981;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.site-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .brand-logo span.logo-badge {
+      background: linear-gradient(135deg, #ef4444, #f59e0b, #10b981, #2563eb, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-nav-home {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-nav-home:hover { background: #e2e8f0; }
+
+    .game-page-layout {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 2rem 1rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .side-ad-rail {
+      width: 160px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 80px;
+    }
+    .ad-banner-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      text-align: center;
+      display: block;
+    }
+    .ad-slot-box {
+      width: 160px;
+      min-height: 600px;
+      border: 1px dashed #cbd5e1;
+      background: rgba(241, 245, 249, 0.5);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .game-main-content {
+      flex: 1;
+      max-width: 900px;
+      min-width: 0;
+    }
+    .mobile-ad-banner {
+      display: none;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .mobile-ad-box {
+      width: 100%;
+      min-height: 90px;
+      border: 1px dashed #cbd5e1;
+      background: rgba(241, 245, 249, 0.5);
+      border-radius: 12px;
+    }
+    @media (max-width: 959px) {
+      .side-ad-rail { display: none; }
+      .mobile-ad-banner { display: block; }
+    }
+    .game-play-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .game-play-card h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .game-play-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .btn-play-game {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+      padding: 0.9rem 1.5rem;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.38);
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .btn-play-game:hover {
+      transform: translateY(-2px);
+    }
+    details.game-rules-dropdown {
+      margin-top: 2rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      text-align: left;
+    }
+    details.game-rules-dropdown summary {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+    }
+    .rules-body-content {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #334155;
+    }
+    .rules-body-content h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 1rem 0 0.4rem 0;
+    }
+    footer.site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      margin-top: auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--text-color); text-decoration: none; font-weight: 700; }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+  <style>
+.mpg-h{margin:0 0 4px;font-size:22px;color:#4338CA}.mpg-sub{opacity:.7;margin:0 0 10px;font-size:13px}
+.mpg-demo{background:#fff;border:1px solid #C7D2FE;border-radius:14px;padding:8px 8px 4px}
+.mpg-grid{position:relative;width:150px;height:150px;margin:12px auto}.mpg-c{position:absolute;width:70px;height:70px;perspective:500px}
+.mpg-c:nth-child(1){left:0;top:0}.mpg-c:nth-child(2){left:80px;top:0}.mpg-c:nth-child(3){left:0;top:80px}.mpg-c:nth-child(4){left:80px;top:80px}
+.mpg-i{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.mpg-bk,.mpg-fr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:34px}
+.mpg-bk{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-weight:700}.mpg-fr{background:#fff;transform:rotateY(180deg);border:2px solid #E2E8F0}
+.mpg-f{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:rgba(30,27,75,.35);border:2px solid #fff;opacity:0;animation-name:mpg-f}
+.mpg-i,.mpg-fr,.mpg-f,.mpg-cap span{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:linear}
+.mpg-cap{position:relative;height:2.7em;margin-top:4px;font-style:italic;font-size:15px;color:#4338CA}.mpg-cap span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0}
+@keyframes mpg-f{3.5%{opacity:0;transform:translate(35px,35px)}5%{opacity:1;transform:translate(35px,35px)}7%{opacity:0;transform:translate(35px,35px)}13.5%{opacity:0;transform:translate(115px,35px)}15%{opacity:1;transform:translate(115px,35px)}17%{opacity:0;transform:translate(115px,35px)}43.5%{opacity:0;transform:translate(115px,115px)}45%{opacity:1;transform:translate(115px,115px)}47%{opacity:0;transform:translate(115px,115px)}53.5%{opacity:0;transform:translate(35px,35px)}55%{opacity:1;transform:translate(35px,35px)}57%{opacity:0;transform:translate(35px,35px)}71.5%{opacity:0;transform:translate(115px,35px)}73%{opacity:1;transform:translate(115px,35px)}75%{opacity:0;transform:translate(115px,35px)}75.5%{opacity:0;transform:translate(35px,115px)}77%{opacity:1;transform:translate(35px,115px)}79%{opacity:0;transform:translate(35px,115px)}}
+@keyframes mpg-tl{0%{transform:rotateY(0deg)}4%{transform:rotateY(0deg)}8%{transform:rotateY(180deg)}32%{transform:rotateY(180deg)}38%{transform:rotateY(0deg)}54%{transform:rotateY(0deg)}58%{transform:rotateY(180deg)}97%{transform:rotateY(180deg)}100%{transform:rotateY(0deg)}}
+@keyframes mpg-tr{0%{transform:rotateY(0deg)}14%{transform:rotateY(0deg)}18%{transform:rotateY(180deg)}32%{transform:rotateY(180deg)}38%{transform:rotateY(0deg)}72%{transform:rotateY(0deg)}76%{transform:rotateY(180deg)}97%{transform:rotateY(180deg)}100%{transform:rotateY(0deg)}}
+@keyframes mpg-bl{0%{transform:rotateY(0deg)}76%{transform:rotateY(0deg)}80%{transform:rotateY(180deg)}97%{transform:rotateY(180deg)}100%{transform:rotateY(0deg)}}
+@keyframes mpg-br{0%{transform:rotateY(0deg)}44%{transform:rotateY(0deg)}48%{transform:rotateY(180deg)}97%{transform:rotateY(180deg)}100%{transform:rotateY(0deg)}}
+@keyframes mpg-ok1{0%{border-color:#E2E8F0}61%{border-color:#E2E8F0}63%{border-color:#22C55E}97%{border-color:#22C55E}100%{border-color:#E2E8F0}}
+@keyframes mpg-ok2{0%{border-color:#E2E8F0}81%{border-color:#E2E8F0}83%{border-color:#22C55E}97%{border-color:#22C55E}100%{border-color:#E2E8F0}}
+@keyframes mpg-k1{0%{opacity:1}30%{opacity:1}32%{opacity:0}100%{opacity:0}}
+@keyframes mpg-k2{0%{opacity:0}31%{opacity:0}33%{opacity:1}42%{opacity:1}44%{opacity:0}100%{opacity:0}}
+@keyframes mpg-k3{0%{opacity:0}43%{opacity:0}45%{opacity:1}70%{opacity:1}72%{opacity:0}100%{opacity:0}}
+@keyframes mpg-k4{0%{opacity:0}71%{opacity:0}73%{opacity:1}98%{opacity:1}100%{opacity:0}}
+.mpg-k1{animation-name:mpg-k1}.mpg-k2{animation-name:mpg-k2}.mpg-k3{animation-name:mpg-k3}.mpg-k4{animation-name:mpg-k4}
+.mpg-strip{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x pan-y;padding-bottom:8px}
+.mpg-cd{box-sizing:border-box;flex:0 0 140px;scroll-snap-align:start;background:#fff;border:2px solid var(--c);border-radius:14px;padding:8px 8px 10px;text-align:center;font-size:13px;line-height:1.3;color:#1E1B4B;box-shadow:0 0 10px -3px var(--c)}
+.mpg-cd b{display:block;color:var(--c);letter-spacing:.14em;font-size:12px}.mpg-cd i{display:block;font-style:normal;font-size:38px;margin:6px 0}
+.mpg-x{margin-top:12px;padding:10px 26px;border-radius:999px;border:2px solid #6366F1;background:#6366F1;color:#fff;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer}
+@media(min-width:760px){.mpg-top{display:flex;gap:14px;align-items:flex-start}.mpg-top>.mpg-demo{flex:1}.mpg-strip{flex:1;flex-wrap:wrap;overflow:visible;margin-top:0}.mpg-cd{flex:0 0 calc(50% - 6px)}}
+.mpl{background:#EEF2FF;border-radius:16px;padding:14px;margin:14px 0;color:#1E1B4B}.mpl h2{margin:0 0 10px;text-align:center}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand-logo">🎮 <span class="logo-badge">Gamify</span></a>
+    <a href="/" class="btn-nav-home">Home</a>
+  </header>
+
+  <div class="game-page-layout">
+    <aside class="side-ad-rail" aria-label="Advertisement">
+      <span class="ad-banner-label">Advertisement</span>
+      <div class="ad-slot-box">Responsive Vertical Banner</div>
+    </aside>
+
+    <main class="game-main-content">
+      <div class="mobile-ad-banner">
+        <span class="ad-banner-label">Advertisement</span>
+        <div class="mobile-ad-box"></div>
+      </div>
+
+      <div class="game-play-card">
+        <h1>🃏 MEMORY PAIRS</h1>
+        <p>Flip, remember and match every pair.</p>
+        <a href="/?game=memory-pairs" class="btn-play-game">PLAY DAILY PUZZLE ▶</a>
+      </div>
+
+      <section class="mpl"><h2>Watch &amp; Learn</h2><div class="mpg-top"><div class="mpg-demo"><div class="mpg-grid"><span class="mpg-c"><i class="mpg-i" style="animation-name:mpg-tl"><b class="mpg-bk">?</b><b class="mpg-fr" style="animation-name:mpg-ok1">🐶</b></i></span><span class="mpg-c"><i class="mpg-i" style="animation-name:mpg-tr"><b class="mpg-bk">?</b><b class="mpg-fr" style="animation-name:mpg-ok2">🐱</b></i></span><span class="mpg-c"><i class="mpg-i" style="animation-name:mpg-bl"><b class="mpg-bk">?</b><b class="mpg-fr" style="animation-name:mpg-ok2">🐱</b></i></span><span class="mpg-c"><i class="mpg-i" style="animation-name:mpg-br"><b class="mpg-bk">?</b><b class="mpg-fr" style="animation-name:mpg-ok1">🐶</b></i></span><span class="mpg-f"></span></div><div class="mpg-cap"><span class="mpg-k1">Tap two cards to flip them.</span><span class="mpg-k2">Different? They flip back, so remember them!</span><span class="mpg-k3">Same symbol? They stay face up.</span><span class="mpg-k4">Match every pair to win!</span></div></div><div class="mpg-strip"><div class="mpg-cd" style="--c:#6366F1"><b>FLIP</b><i>🃏</i>Tap a card to turn it over.</div><div class="mpg-cd" style="--c:#22C55E"><b>MATCH</b><i>✅</i>Two the same stay face up.</div><div class="mpg-cd" style="--c:#F43F5E"><b>MISS</b><i>🔄</i>Different cards flip back.</div><div class="mpg-cd" style="--c:#F59E0B"><b>COMBO</b><i>🔥</i>Pairs in a row build a combo.</div><div class="mpg-cd" style="--c:#A855F7"><b>DAILY</b><i>📅</i>A new board every day, the same for everyone.</div><div class="mpg-cd" style="--c:#14B8A6"><b>HINT</b><i>💡</i>A glow shows a pair. Costs 10, 20, 35… coins you win.</div></div></div></section>
+
+      <details open class="game-rules-dropdown">
+        <summary>📖 How to Play Memory Pairs — Rules, Tips &amp; Strategy</summary>
+        <div class="rules-body-content">
+<h4>Game Objective</h4>
+<p>Memory Pairs is a classic concentration puzzle. Every board is a grid of face-down cards, and each symbol appears on exactly two of them. Your goal is to find all of the matching pairs using as few moves as possible and as little time as you can. A new board is generated every day, and every player gets the same one, so you can compare scores with friends.</p>
+<h4>Card Cues &amp; Feedback</h4>
+<p>A card that turns over shows its symbol. If the two cards you flip are identical, they stay face up with a green outline and a bright chime. If they are different, you hear a soft low tone and both cards flip back after less than a second, so you must remember what you saw. A flame message appears when you find several pairs in a row, which is called a combo. A yellow glow means a hint is highlighting a matching pair.</p>
+<h4>Controls</h4>
+<p>On a phone or tablet, tap a card to flip it. With a mouse, click a card. You can also press Tab to move between cards and Enter or Space to flip the focused card. Two flips make one move. The board resizes itself so every symbol stays large and easy to read on any screen.</p>
+<h4>Analytical Strategy</h4>
+<p>Start by flipping cards in a fixed order, such as row by row, so that you reveal as many different symbols as possible without repeating positions. Every symbol you see once is valuable information, so build a mental map by linking each symbol to a place, for example "the owl is top right".</p>
+<p>When you reveal a symbol you have already seen, flip its partner immediately. If your first card of a move is brand new, choose the second card from a corner you have not explored, because a new card can still be useful later. Avoid flipping cards you already know do not match. Chunk the grid into quadrants and clear one quadrant at a time, since smaller regions are easier to hold in memory.</p>
+<h4>Escalating Hint Assistance &amp; Coin Economy</h4>
+<p>Use the single hint button in the game header when you are stuck. Each hint costs coins, starting at 10 and rising with every use, and it makes one matching pair glow briefly. Finishing a daily board earns coins, and harder boards pay more.</p>
+        </div>
+      </details>
+    </main>
+
+    <aside class="side-ad-rail" aria-label="Advertisement">
+      <span class="ad-banner-label">Advertisement</span>
+      <div class="ad-slot-box">Responsive Vertical Banner</div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/about.html">About Us</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/terms.html">Terms of Service</a>
+    </div>
+    <p>&copy; 2026 Gamify. All rights reserved.</p>
+  </footer>
+</body>
+</html>

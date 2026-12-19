@@ -172,6 +172,34 @@ export const STATIC_GAME_RULES = {
       <h3>Scoring, Speed Bonuses & Streaks</h3>
       <p>Puzzles solved with high speed and zero hint penalties earn maximum leaderboard standing. Daily crossword completions count directly toward your Daily Sweep (+50 Bonus Coins) and streak milestones!</p>
     `
+  },
+
+  'memory-pairs': {
+    gameId: 'memory-pairs',
+    slug: 'memory-pairs',
+    title: 'How to Play Memory Pairs',
+    wordCount: 310,
+    html: `
+      <h3>Game Objective</h3>
+      <p>Memory Pairs is a classic concentration puzzle. Every board is a grid of face-down cards, and each symbol appears on exactly two of them. Your goal is to find all of the matching pairs using as few moves as possible and as little time as you can. A new board is generated every day, and every player gets the same one, so you can compare scores with friends.</p>
+
+      <h3>Card Cues & Feedback</h3>
+      <ul>
+        <li><strong>✅ Matching Pair:</strong> Identical cards stay face up with a green outline and a bright chime.</li>
+        <li><strong>🔄 Mismatch:</strong> Different cards flip back after less than a second so you must remember what you saw.</li>
+        <li><strong>🔥 Combo &amp; 💡 Hint:</strong> Consecutive matches build a combo; a yellow glow highlights a matching pair when using a hint.</li>
+      </ul>
+
+      <h3>Controls</h3>
+      <p>On a phone or tablet, tap a card to flip it. With a mouse, click a card. You can also press Tab to move between cards and Enter or Space to flip the focused card. Two flips make one move.</p>
+
+      <h3>Analytical Strategy</h3>
+      <p>Start by flipping cards in a fixed order, such as row by row, so that you reveal as many different symbols as possible without repeating positions. Build a mental map by linking each symbol to its place on the grid.</p>
+      <p>When you reveal a symbol you have already seen, flip its partner immediately. Chunk the grid into quadrants and clear one quadrant at a time, since smaller regions are easier to hold in memory.</p>
+
+      <h3>Escalating Hint Assistance & Coin Economy</h3>
+      <p>Use the single hint button in the game header when you are stuck. Each hint costs coins, starting at 10 and rising with every use, and it makes one matching pair glow briefly. Finishing a daily board earns coins, and harder boards pay more.</p>
+    `
   }
 };
 
@@ -184,5 +212,6 @@ export function getStaticGameRules(gameIdOrSlug) {
   if (clean === 'number-trail') return STATIC_GAME_RULES['number-trail'];
   if (clean === 'memory-match') return STATIC_GAME_RULES['memory-match'];
   if (clean === 'crossword') return STATIC_GAME_RULES.crossword;
+  if (clean === 'memory-pairs') return STATIC_GAME_RULES['memory-pairs'];
   return STATIC_GAME_RULES.wordle;
 }
